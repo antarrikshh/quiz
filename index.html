@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinguaQuiz LMS Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="desktop-blocker" aria-label="Desktop unsupported message">
+    <div class="desktop-blocker-card">
+      <span class="hero-badge">Mobile Only</span>
+      <h1>Open this prototype on a phone</h1>
+      <p class="subtitle">This language learning prototype is designed only for mobile screens and is not available on PCs or laptops.</p>
+    </div>
+  </section>
+
+  <main class="app-shell">
+    <section class="device-frame" aria-label="Quiz-Based Language Learning Management System Prototype">
+      <div class="device-status">
+        <span>9:41</span>
+        <div class="status-icons" aria-hidden="true">
+          <span class="signal"></span>
+          <span class="wifi"></span>
+          <span class="battery"></span>
+        </div>
+      </div>
+
+      <div class="screen-stack">
+        <section class="screen screen-active" id="home-screen" data-screen="home">
+          <div class="screen-top">
+            <div class="hero-copy">
+              <span class="hero-badge">Blue Learning Studio</span>
+              <h1>LinguaQuiz</h1>
+              <p class="subtitle">Build fluency with quick quiz-based lessons, clear progress tracking, and a calm mobile learning flow.</p>
+            </div>
+            <div class="profile-chip">
+              <span class="avatar">A</span>
+              <div>
+                <p class="tiny-label">Learner</p>
+                <strong id="home-username">Aarav</strong>
+              </div>
+            </div>
+          </div>
+
+          <section class="quick-stats">
+            <article class="stat-card">
+              <span class="tiny-label">Today</span>
+              <strong>24 min</strong>
+            </article>
+            <article class="stat-card">
+              <span class="tiny-label">Lessons</span>
+              <strong>18 done</strong>
+            </article>
+            <article class="stat-card">
+              <span class="tiny-label">Streak</span>
+              <strong>7 days</strong>
+            </article>
+          </section>
+
+          <section class="screen-section">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Languages</p>
+                <h2>Continue learning</h2>
+              </div>
+              <button class="ghost-button" id="open-progress-btn" type="button">View progress</button>
+            </div>
+            <div class="card-list" id="language-list" aria-label="Available languages"></div>
+          </section>
+        </section>
+
+        <section class="screen" id="lesson-screen" data-screen="lesson" aria-hidden="true">
+          <header class="screen-header">
+            <button class="icon-button" id="back-home-btn" type="button" aria-label="Back to home">←</button>
+            <div>
+              <p class="eyebrow" id="lesson-language-label">English Track</p>
+              <h2 id="lesson-screen-title">Choose a lesson</h2>
+            </div>
+            <button class="ghost-icon" id="lesson-progress-btn" type="button" aria-label="Open progress">↗</button>
+          </header>
+
+          <article class="highlight-card">
+            <div>
+              <p class="tiny-label">Current path</p>
+              <strong id="lesson-language-name">English</strong>
+            </div>
+            <div class="mini-progress">
+              <span id="lesson-progress-text">62% complete</span>
+              <div class="progress-bar">
+                <span id="lesson-progress-fill"></span>
+              </div>
+            </div>
+          </article>
+
+          <section class="screen-section compact-gap">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Lessons</p>
+                <h2>Quiz-based modules</h2>
+              </div>
+            </div>
+            <div class="lesson-list" id="lesson-list" aria-label="Lessons for selected language"></div>
+          </section>
+        </section>
+
+        <section class="screen" id="quiz-screen" data-screen="quiz" aria-hidden="true">
+          <header class="quiz-topbar">
+            <button class="icon-button" id="back-lessons-btn" type="button" aria-label="Back to lessons">←</button>
+            <div class="quiz-progress-meta">
+              <span class="tiny-label" id="quiz-lesson-tag">English • Basics</span>
+              <strong id="quiz-counter">1/5</strong>
+            </div>
+            <div class="timer-pill">
+              <span class="tiny-label">Timer</span>
+              <strong id="timer-value">20s</strong>
+            </div>
+          </header>
+
+          <article class="question-panel">
+            <div class="question-progress">
+              <div class="progress-bar soft-bar">
+                <span id="quiz-progress-fill"></span>
+              </div>
+              <span id="feedback-text">Choose the best answer.</span>
+            </div>
+
+            <div class="question-copy">
+              <p class="eyebrow">Question</p>
+              <h2 id="question-text">Question text appears here.</h2>
+            </div>
+
+            <div class="option-list" id="option-list" role="list" aria-label="Quiz answer options"></div>
+          </article>
+
+          <button class="primary-button" id="next-btn" type="button" disabled>Next</button>
+        </section>
+
+        <section class="screen" id="result-screen" data-screen="result" aria-hidden="true">
+          <header class="screen-header">
+            <button class="icon-button" id="result-back-lessons-btn" type="button" aria-label="Back to lessons">←</button>
+            <div>
+              <p class="eyebrow">Lesson complete</p>
+              <h2>Quiz results</h2>
+            </div>
+            <span class="ghost-icon static-icon">✓</span>
+          </header>
+
+          <article class="result-hero">
+            <div class="score-ring">
+              <div class="score-ring-inner">
+                <span class="tiny-label">Score</span>
+                <strong id="final-score">0%</strong>
+              </div>
+            </div>
+            <div class="result-copy">
+              <h3 id="result-title">Great momentum</h3>
+              <p id="result-summary">You are making steady progress in this lesson.</p>
+            </div>
+          </article>
+
+          <section class="result-stats">
+            <article class="result-stat">
+              <span class="tiny-label">Correct</span>
+              <strong id="correct-count">0</strong>
+            </article>
+            <article class="result-stat">
+              <span class="tiny-label">Incorrect</span>
+              <strong id="incorrect-count">0</strong>
+            </article>
+            <article class="result-stat">
+              <span class="tiny-label">Accuracy</span>
+              <strong id="accuracy-text">0%</strong>
+            </article>
+          </section>
+
+          <article class="summary-card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Progress update</p>
+                <h2 id="result-language-line">English • Basics</h2>
+              </div>
+            </div>
+            <div class="progress-bar">
+              <span id="result-progress-fill"></span>
+            </div>
+            <p class="subtitle" id="result-progress-text">Lesson mastery has been updated.</p>
+          </article>
+
+          <div class="action-row">
+            <button class="secondary-button" id="retry-btn" type="button">Retry Lesson</button>
+            <button class="primary-button" id="next-lesson-btn" type="button">Next Lesson</button>
+          </div>
+        </section>
+
+        <section class="screen" id="progress-screen" data-screen="progress" aria-hidden="true">
+          <header class="screen-header">
+            <button class="icon-button" id="progress-back-btn" type="button" aria-label="Back">←</button>
+            <div>
+              <p class="eyebrow">Analytics</p>
+              <h2>Learning progress</h2>
+            </div>
+            <span class="ghost-icon static-icon">▣</span>
+          </header>
+
+          <article class="analytics-card">
+            <div>
+              <p class="tiny-label">Overall completion</p>
+              <strong id="overall-progress-value">68%</strong>
+            </div>
+            <div class="progress-bar">
+              <span id="overall-progress-fill"></span>
+            </div>
+            <p class="subtitle">Track language mastery, unlock more lessons, and keep your streak moving.</p>
+          </article>
+
+          <section class="screen-section compact-gap">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">By language</p>
+                <h2>Progress overview</h2>
+              </div>
+            </div>
+            <div class="progress-language-list" id="progress-language-list"></div>
+          </section>
+
+          <section class="screen-section compact-gap">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Weekly activity</p>
+                <h2>Study rhythm</h2>
+              </div>
+            </div>
+            <article class="chart-card">
+              <div class="chart-bars" id="chart-bars" aria-label="Weekly activity chart"></div>
+            </article>
+          </section>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
